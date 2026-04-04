@@ -365,14 +365,17 @@ CreditScreen::CreditScreen(LawnApp* theApp)
 	mOverlayWidget->Resize(0, 0, BOARD_WIDTH, BOARD_HEIGHT);
 	
 	mOriginalMusicVolume = mApp->mMusicVolume;
-	if (mApp->mMusicVolume < 0.1)
+	mOriginalMuteCount = mApp->mMuteCount;
+	if (mApp->mMusicVolume < 0.1 || mApp->mMuteCount > 0)
 	{
+		mApp->mMuteCount = 0;
 		mApp->SetMusicVolume(0.85);
 	}
 }
 
 CreditScreen::~CreditScreen()
 {
+	mApp->mMuteCount = mOriginalMuteCount;
 	mApp->SetMusicVolume(mOriginalMusicVolume);
 	delete mReplayButton;
 	delete mMainMenuButton;
@@ -925,7 +928,7 @@ void CreditScreen::Draw(Graphics* g)
         {
             Graphics aBackground1G(*g);
             aBackground1G.ClipRect(aTransformBackground1.mTransX, aTransformBackground1.mTransY, aTransformBackground1.mImage->mWidth - 1, aTransformBackground1.mImage->mHeight - 1);
-            // Digger zombie says "I like your tricycle" at this position (determined by adjusting and comparing it with the original version)
+            // Digger zombie says "[quote removed]" at this position (determined by adjusting and comparing it with the original version)
             aBackground1G.DrawImageF(IMAGE_BACKGROUND1, aTransformBackground1.mTransX - BOARD_WIDTH / 10, aTransformBackground1.mTransY - BOARD_HEIGHT * 0.6f);
         }
         if (aTransformBackground3.mFrame != -1.0f)
